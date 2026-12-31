@@ -9,18 +9,17 @@ A Codespace is a computer in the cloud with **no screen**. PySimpleGUI programs 
 3. Run a program. Its window appears on the desktop:
 
     ```bash
-    bash start.sh                  # the Demo Program Browser
-    bash start.sh main.py          # the simple example in main.py
-    bash start.sh my_app.py        # your own program
+    bash start.sh                  # the starter program, src/main.py
+    bash start.sh src/my_app.py    # your own program
     ```
 
-    The VS Code **Run** button (▷), **F5** to debug, and `python my_app.py` in a terminal also show their windows on the desktop.
+    The VS Code **Run** button (▷), **F5** to debug, and `python src/my_app.py` in a terminal also show their windows on the desktop.
 
 4. To stop a program, close its window or press **Ctrl + C** in the terminal.
 
 ## Writing your own program
 
-`import PySimpleGUI as sg` works in any folder, because the Codespace adds `lib/` to `PYTHONPATH`. Start from [main.py](../main.py) or copy a program from [DemoPrograms](../DemoPrograms/).
+PySimpleGUI is already installed. Start by changing [src/main.py](../src/main.py), or make a new file in the `src` folder. The [readme](../README.md#where-to-find-everything) lists examples you can copy.
 
 ```python
 import PySimpleGUI as sg
@@ -47,10 +46,11 @@ flowchart LR
 
 | File | Purpose |
 | --- | --- |
-| `.devcontainer/devcontainer.json` | Codespace definition: Python 3.13, port 6080, `DISPLAY=:99`, `PYTHONPATH=lib`, VS Code settings and extensions |
-| `.devcontainer/postCreate.sh` | Runs once when the Codespace is built: installs the desktop and `requirements_demo.txt` |
+| `.devcontainer/devcontainer.json` | Codespace definition: Python 3.13, port 6080, `DISPLAY=:99`, VS Code settings and extensions |
+| `.devcontainer/postCreate.sh` | Runs once when the Codespace is built: installs the desktop and the packages in `requirements.txt` |
 | `.devcontainer/postStart.sh` | Runs every time the Codespace starts: starts the desktop (log: `/tmp/novnc-desktop.log`) |
 | `.devcontainer/desktop.sh` | Installs anything missing, then starts each part of the desktop that isn't running |
+| `requirements.txt` | The Python packages this project needs. Add your own here, one per line. |
 | `.vscode/launch.json` | The **F5** debug setup for GUI programs |
 | `start.sh` | Makes sure the desktop is running, then runs a program on it |
 
@@ -60,6 +60,9 @@ flowchart LR
 | --- | --- |
 | Port 6080 isn't in the Ports tab, or the page won't load | Run `bash .devcontainer/desktop.sh`. It is safe to run at any time. |
 | The page says "Disconnected" | Refresh the browser tab. |
-| `No module named 'PySimpleGUI'` or `couldn't connect to display` | This Codespace was made before the desktop setup was added. Run **Codespaces: Rebuild Container** from the Command Palette (Ctrl + Shift + P) once. Until then, `bash start.sh my_app.py` still works. |
+| `No module named 'PySimpleGUI'` | Run `python -m pip install -r requirements.txt`. |
+| `couldn't connect to display` | Run your program with `bash start.sh src/my_app.py`. If it keeps happening, run **Codespaces: Rebuild Container** from the Command Palette (Ctrl + Shift + P). |
 | Typing doesn't reach the window | Click inside the window on the desktop first. |
-| A demo says a module is missing | Run `python -m pip install -r requirements_demo.txt`. Some demos need things a Codespace doesn't have, such as a webcam, sound or an API key. |
+| `KeyError: 0` from code that uses `values[0]` | Give the input a key, such as `sg.Input(key='-NAME-')`, then use `values['-NAME-']`. Some examples in the official docs use `values[0]`, which PySimpleGUI 6.4 and 6.5 don't support. |
+| Another module is missing | Add its name to `requirements.txt`, then run `python -m pip install -r requirements.txt`. |
+| An example needs a webcam or sound | A Codespace has neither. Run it on your own computer. |

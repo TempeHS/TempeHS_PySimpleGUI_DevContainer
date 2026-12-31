@@ -1,5 +1,5 @@
 {
-  "name": "PySimpleGUI 4 (GPL3) with noVNC desktop",
+  "name": "PySimpleGUI with noVNC desktop",
   "image": "mcr.microsoft.com/devcontainers/python:3.13-bookworm",
   "hostRequirements": {
     "cpus": 4
@@ -7,8 +7,7 @@
   "postCreateCommand": "bash .devcontainer/postCreate.sh",
   "postStartCommand": "bash .devcontainer/postStart.sh",
   "remoteEnv": {
-    "DISPLAY": ":99",
-    "PYTHONPATH": "${containerWorkspaceFolder}/lib"
+    "DISPLAY": ":99"
   },
   "forwardPorts": [6080],
   "portsAttributes": {

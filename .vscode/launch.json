@@ -9,8 +9,7 @@
       "cwd": "${fileDirname}",
       "console": "integratedTerminal",
       "env": {
-        "DISPLAY": ":99",
-        "PYTHONPATH": "${workspaceFolder}/lib"
+        "DISPLAY": ":99"
       }
     }
   ]
